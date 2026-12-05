@@ -48,3 +48,15 @@ Họ tên sinh viên: Đỗ Văn Thành Nhân
 Mã sinh viên: 2124110200
 Lớp học phần: CCQ2411F
 
+
+---
+## 🔐 6. Cập nhật Buổi 2: Bảo mật JWT & Phân quyền (Authentication & Authorization)
+* **Backend (`MiniSupermarket.API`):**
+  * `AuthController.cs`: Cấp phát JWT Token (`POST /api/auth/login`) cho tài khoản mẫu `admin` (Role: `Admin`) và `cashier` (Role: `Cashier`).
+  * `Program.cs`: Cấu hình `JwtBearer` Authentication và thứ tự middleware `UseAuthentication()` trước `UseAuthorization()`.
+  * `CategoriesController.cs`: Bảo vệ bằng `[Authorize]` và bổ sung endpoint phân quyền `admin-dashboard` (`Admin`) và `staff-pos` (`Admin,Cashier`).
+  * `Customer.cs` & `CustomersController.cs`: Bổ sung Data Annotations (`[Required]`, `[StringLength]`, `[RegularExpression]`, `[Range]`) và phân quyền `[Authorize(Roles = "Admin,Cashier")]` (riêng `Delete` chỉ cho phép `Admin`).
+* **Frontend (`MiniSupermarket.WinForms`):**
+  * `SessionManager.cs`: Lưu trữ `JwtToken` và `CurrentRole` dùng chung toàn ứng dụng.
+  * `FormLogin.cs`: Màn hình đăng nhập đầu tiên, gọi `POST /api/auth/login` và lưu token vào `SessionManager`.
+  * `FormCategoryManagement.cs`: Đính kèm `Bearer` Token vào `HttpClient` thông qua `GetAuthenticatedClient()`.
