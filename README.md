@@ -60,3 +60,21 @@ Lớp học phần: CCQ2411F
   * `SessionManager.cs`: Lưu trữ `JwtToken` và `CurrentRole` dùng chung toàn ứng dụng.
   * `FormLogin.cs`: Màn hình đăng nhập đầu tiên, gọi `POST /api/auth/login` và lưu token vào `SessionManager`.
   * `FormCategoryManagement.cs`: Đính kèm `Bearer` Token vào `HttpClient` thông qua `GetAuthenticatedClient()`.
+
+
+---
+## 🗄️ 7. Cập nhật Buổi 3: Tích hợp SQL Server & Entity Framework Core Code-First
+* **Cài đặt NuGet Packages (`MiniSupermarket.API`):**
+  * `Microsoft.EntityFrameworkCore.SqlServer` (9.0.0)
+  * `Microsoft.EntityFrameworkCore.Tools` (9.0.0)
+  * `Microsoft.EntityFrameworkCore.Design` (9.0.0)
+* **Models & DbContext:**
+  * `Models/Category.cs`: Bổ sung Data Annotations (`[Table("Categories")]`, `[Key]`, `[DatabaseGenerated]`) và quan hệ 1-N với `Product`.
+  * `Models/Product.cs`: Thực thể Sản phẩm với khóa ngoại `CategoryId` liên kết `Categories`.
+  * `Models/Customer.cs`: Bổ sung Data Annotations ánh xạ bảng `Customers`.
+  * `Data/SupermarketDbContext.cs`: Khai báo `DbSet<Category>`, `DbSet<Product>`, `DbSet<Customer>` và cấu hình Data Seeding (5 danh mục mẫu, 3 khách hàng mẫu).
+* **Cấu hình & Controllers:**
+  * `appsettings.json` & `Program.cs`: Khai báo `DefaultConnection` và đăng ký `AddDbContext<SupermarketDbContext>` với SQL Server.
+  * `CategoriesController.cs` & `CustomersController.cs`: Tái cấu trúc sử dụng `SupermarketDbContext` với `async/await`, `AsNoTracking()`, và LINQ truy vấn trực tiếp SQL Server.
+* **EF Core Migrations:**
+  * Chạy `Add-Migration InitialCreateDatabase` và `Update-Database` trong Package Manager Console để khởi tạo CSDL `MiniSupermarketDb` trên SQL Server.
