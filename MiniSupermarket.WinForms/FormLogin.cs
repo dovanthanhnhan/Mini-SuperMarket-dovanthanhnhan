@@ -80,6 +80,8 @@ namespace MiniSupermarket.WinForms
                             doc.RootElement.GetProperty("token")
                             .GetString() ?? "";
 
+                        SessionManager.CurrentUsername = username;
+
                         SessionManager.CurrentRole =
                             doc.RootElement.GetProperty("role")
                             .GetString() ?? "";
@@ -96,8 +98,8 @@ namespace MiniSupermarket.WinForms
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
 
-                    FormCustomerManagement mainForm =
-                        new FormCustomerManagement();
+                    FormMainShell mainForm =
+                        new FormMainShell();
 
                     this.Hide();
                     mainForm.ShowDialog();

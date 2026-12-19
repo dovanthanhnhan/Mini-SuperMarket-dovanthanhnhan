@@ -11,6 +11,7 @@ namespace MiniSupermarket.WinForms
     public static class SessionManager
     {
         public static string JwtToken { get; set; } = string.Empty;
+        public static string CurrentUsername { get; set; } = string.Empty;
         public static string CurrentRole { get; set; } = string.Empty;
     }
 
@@ -18,8 +19,21 @@ namespace MiniSupermarket.WinForms
     {
         private static readonly HttpClient _client = new HttpClient
         {
-            BaseAddress = new Uri("https://localhost:7123/api/")
+            BaseAddress = new Uri("https://localhost:7087/api/")
         };
+
+        public static HttpClient Client
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(SessionManager.JwtToken))
+                {
+                    _client.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
+                }
+                return _client;
+            }
+        }
 
         public static async Task<bool> LoginAsync(string username, string password)
         {
@@ -40,6 +54,8 @@ namespace MiniSupermarket.WinForms
 
                 SessionManager.JwtToken =
                     root.GetProperty("token").GetString() ?? "";
+
+                SessionManager.CurrentUsername = username;
 
                 SessionManager.CurrentRole =
                     root.GetProperty("role").GetString() ?? "";
