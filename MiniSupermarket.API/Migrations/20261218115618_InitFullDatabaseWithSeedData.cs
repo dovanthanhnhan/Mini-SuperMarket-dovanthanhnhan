@@ -165,21 +165,21 @@ namespace MiniSupermarket.API.Migrations
                 columns: new[] { "CustomerId", "Address", "CustomerName", "MembershipRank", "PhoneNumber", "RewardPoints" },
                 values: new object[,]
                 {
-                    { 1, "123 Lê Lợi, Quận 1, TPHCM", "Trần Văn Hoàng", "Bạc", "0903123456", 120 },
-                    { 2, "45 Điện Biên Phủ, Quận Bình Thạnh, TPHCM", "Nguyễn Thị Kim Loan", "Vàng", "0918234567", 350 },
-                    { 3, "88 Nam Kỳ Khởi Nghĩa, Quận 3, TPHCM", "Lê Minh Trí", "Chuẩn", "0977345678", 45 },
-                    { 4, "102 Quang Trung, Quận Gò Vấp, TPHCM", "Phạm Hồng Nhung", "Bạch Kim", "0988456789", 520 },
-                    { 5, "15 Phan Xích Long, Quận Phú Nhuận, TPHCM", "Võ Thành Nam", "Chuẩn", "0909567890", 80 },
-                    { 6, "234 Hoàng Văn Thụ, Quận Tân Bình, TPHCM", "Đỗ Thị Mỹ Duyên", "Bạc", "0933678901", 210 },
-                    { 7, "312 Ba Tháng Hai, Quận 10, TPHCM", "Hoàng Quốc Bảo", "Chuẩn", "0944789012", 15 },
-                    { 8, "56 Nguyễn Thị Thập, Quận 7, TPHCM", "Bùi Lan Hương", "Vàng", "0966890123", 410 },
-                    { 9, "79 Kinh Dương Vương, Quận Bình Tân, TPHCM", "Đặng Tuấn Kiệt", "Chuẩn", "0922901234", 95 },
-                    { 10, "18 Hoàng Diệu, Quận 4, TPHCM", "Ngô Thanh Vân", "Bạch Kim", "0971012345", 650 },
-                    { 11, "405 Lê Văn Khương, Quận 12, TPHCM", "Trương Đình Trọng", "Chuẩn", "0982123456", 30 },
-                    { 12, "123 Long Thuận, TP. Thủ Đức, TPHCM", "Lý Mỹ Lệ", "Bạc", "0904234567", 180 },
-                    { 13, "67 Lũy Bán Bích, Quận Tân Phú, TPHCM", "Vũ Đức Thịnh", "Bạc", "0915345678", 290 },
-                    { 14, "142 Phạm Thế Hiển, Quận 8, TPHCM", "Phan Bích Thủy", "Vàng", "0936456789", 480 },
-                    { 15, "89 An Dương Vương, Quận 5, TPHCM", "Dương Gia Huy", "Chuẩn", "0977567890", 0 }
+                    { 1, "123 Lê Lợi, Phường Bến Thành, TP. Hồ Chí Minh", "Trần Văn Hoàng", "Bạc", "0903123456", 120 },
+                    { 2, "45 Điện Biên Phủ, Phường Gia Định, TP. Hồ Chí Minh", "Nguyễn Thị Kim Loan", "Vàng", "0918234567", 350 },
+                    { 3, "88 Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, TP. Hồ Chí Minh", "Lê Minh Trí", "Chuẩn", "0977345678", 45 },
+                    { 4, "102 Quang Trung, Phường Gò Vấp, TP. Hồ Chí Minh", "Phạm Hồng Nhung", "Bạch Kim", "0988456789", 520 },
+                    { 5, "15 Phan Xích Long, Phường Cầu Kiệu, TP. Hồ Chí Minh", "Võ Thành Nam", "Chuẩn", "0909567890", 80 },
+                    { 6, "234 Hoàng Văn Thụ, Phường Tân Sơn Nhất, TP. Hồ Chí Minh", "Đỗ Thị Mỹ Duyên", "Bạc", "0933678901", 210 },
+                    { 7, "312 Ba Tháng Hai, Phường Diên Hồng, TP. Hồ Chí Minh", "Hoàng Quốc Bảo", "Chuẩn", "0944789012", 15 },
+                    { 8, "56 Nguyễn Thị Thập, Phường Tân Hưng, TP. Hồ Chí Minh", "Bùi Lan Hương", "Vàng", "0966890123", 410 },
+                    { 9, "79 Kinh Dương Vương, Phường An Lạc, TP. Hồ Chí Minh", "Đặng Tuấn Kiệt", "Chuẩn", "0922901234", 95 },
+                    { 10, "18 Hoàng Diệu, Phường Khánh Hội, TP. Hồ Chí Minh", "Ngô Thanh Vân", "Bạch Kim", "0971012345", 650 },
+                    { 11, "405 Lê Văn Khương, Phường Thới An, TP. Hồ Chí Minh", "Trương Đình Trọng", "Chuẩn", "0982123456", 30 },
+                    { 12, "123 Long Thuận, Phường Long Phước, TP. Hồ Chí Minh", "Lý Mỹ Lệ", "Bạc", "0904234567", 180 },
+                    { 13, "67 Lũy Bán Bích, Phường Phú Thạnh, TP. Hồ Chí Minh", "Vũ Đức Thịnh", "Bạc", "0915345678", 290 },
+                    { 14, "142 Phạm Thế Hiển, Phường Bình Đông, TP. Hồ Chí Minh", "Phan Bích Thủy", "Vàng", "0936456789", 480 },
+                    { 15, "89 An Dương Vương, Phường Chợ Quán, TP. Hồ Chí Minh", "Dương Gia Huy", "Chuẩn", "0977567890", 0 }
                 });
 
             migrationBuilder.InsertData(

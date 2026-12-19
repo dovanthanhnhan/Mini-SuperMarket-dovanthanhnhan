@@ -31,6 +31,7 @@ namespace MiniSupermarket.WinForms
         private Button btnUpdate;
         private Button btnDelete;
         private Button btnSearch;
+        private Button btnOpenCategories;
 
         private DataGridView dgvCustomers;
 
@@ -283,6 +284,7 @@ namespace MiniSupermarket.WinForms
             this.btnUpdate = new Button();
             this.btnDelete = new Button();
             this.btnSearch = new Button();
+            this.btnOpenCategories = new Button();
 
             this.dgvCustomers = new DataGridView();
 
@@ -378,6 +380,11 @@ namespace MiniSupermarket.WinForms
             this.btnSearch.Text = "Tìm";
             this.btnSearch.Click += new EventHandler(this.btnSearch_Click);
 
+            this.btnOpenCategories.Location = new System.Drawing.Point(625, 78);
+            this.btnOpenCategories.Size = new System.Drawing.Size(140, 30);
+            this.btnOpenCategories.Text = "Quản lý Danh mục";
+            this.btnOpenCategories.Click += (s, e) => new FormCategoryManagement().ShowDialog();
+
             // dgvCustomers
             this.dgvCustomers.AllowUserToAddRows = false;
             this.dgvCustomers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
@@ -408,6 +415,7 @@ namespace MiniSupermarket.WinForms
             this.Controls.Add(this.lblKeyword);
             this.Controls.Add(this.txtKeyword);
             this.Controls.Add(this.btnSearch);
+            this.Controls.Add(this.btnOpenCategories);
             this.Controls.Add(this.dgvCustomers);
             this.Name = "FormCustomerManagement";
             this.StartPosition = FormStartPosition.CenterScreen;
