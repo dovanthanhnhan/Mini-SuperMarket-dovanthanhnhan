@@ -95,7 +95,7 @@ Dữ liệu đã được seed vào bảng `Users` thông qua EF Core Migration 
 ## 📂 6. Cấu trúc Solution
 
 ```text
-Mini-SuperMarket-huynhnhuy/
+Mini-SuperMarket-dovanthanhnhan/
 │
 ├── MiniSupermarket.API/
 │   ├── Controllers/
