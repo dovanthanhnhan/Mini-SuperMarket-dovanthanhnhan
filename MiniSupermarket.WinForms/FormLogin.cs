@@ -107,8 +107,25 @@ namespace MiniSupermarket.WinForms
                 }
                 else
                 {
+                    string errorMessage = "Sai tài khoản hoặc mật khẩu!";
+                    try
+                    {
+                        string errorJson = await response.Content.ReadAsStringAsync();
+                        using (JsonDocument errDoc = JsonDocument.Parse(errorJson))
+                        {
+                            if (errDoc.RootElement.TryGetProperty("message", out JsonElement msgElement))
+                            {
+                                errorMessage = msgElement.GetString() ?? errorMessage;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        // Giữ thông báo mặc định nếu response không phải JSON
+                    }
+
                     MessageBox.Show(
-                        "Sai tài khoản hoặc mật khẩu!",
+                        errorMessage,
                         "Đăng nhập thất bại",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
